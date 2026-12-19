@@ -7,6 +7,7 @@ class SetupController < ApplicationController
 
   before_action :redirect_to_root_if_signed, if: :signed_in?
   before_action :ensure_first_user_not_created!
+  before_action :ensure_password_setup_allowed!, only: :create
 
   def index
     @account = Account.new(account_params)
@@ -68,6 +69,13 @@ class SetupController < ApplicationController
 
   def redirect_to_root_if_signed
     redirect_to root_path, notice: I18n.t('you_are_already_signed_in')
+  end
+
+  # With Google sign-in limited to a Workspace domain, the first admin is
+  # created by signing in with Google (GoogleOauth.bootstrap_admin), so the
+  # public password form can't be used by a stranger to claim the instance.
+  def ensure_password_setup_allowed!
+    redirect_to setup_index_path if GoogleOauth.bootstrap_enabled?
   end
 
   def ensure_first_user_not_created!

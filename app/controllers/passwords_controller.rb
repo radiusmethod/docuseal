@@ -1,8 +1,12 @@
 # frozen_string_literal: true
 
 class PasswordsController < Devise::PasswordsController
+  include PasswordLoginGuard
+
   # rubocop:disable-next Rails/LexicallyScopedActionFilter
   skip_before_action :require_no_authentication, only: %i[edit update]
+
+  prepend_before_action :ensure_password_login_enabled!
 
   around_action :with_browser_locale
 

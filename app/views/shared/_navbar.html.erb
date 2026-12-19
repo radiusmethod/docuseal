@@ -78,6 +78,12 @@
             <% end %>
           <% end %>
           <li>
+            <%= link_to Docuseal::SOURCE_CODE_URL, target: '_blank', rel: 'noopener noreferrer', class: 'flex items-center' do %>
+              <%= svg_icon('brand_github', class: 'w-5 h-5 flex-shrink-0 stroke-2') %>
+              <span class="mr-1 whitespace-nowrap"><%= t('source_code') %></span>
+            <% end %>
+          </li>
+          <li>
             <button form="destroy_user_session_form">
               <%= svg_icon('logout', class: 'w-5 h-5 flex-shrink-0 stroke-2 inline') %>
               <span class="whitespace-nowrap"><%= t('sign_out') %></span>

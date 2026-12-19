@@ -73,6 +73,8 @@ class User < ApplicationRecord
 
   devise :two_factor_authenticatable, :recoverable, :rememberable, :validatable, :trackable, :lockable
 
+  devise :omniauthable, omniauth_providers: [GoogleOauth::PROVIDER] if GoogleOauth.enabled?
+
   attribute :role, :string, default: ADMIN_ROLE
   attribute :uuid, :string, default: -> { SecureRandom.uuid }
 

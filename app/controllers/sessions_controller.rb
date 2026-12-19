@@ -1,6 +1,13 @@
 # frozen_string_literal: true
 
 class SessionsController < Devise::SessionsController
+  include PasswordLoginGuard
+
+  # Prepended so it runs before Devise's allow_params_authentication!: any
+  # later signed_in?/current_user call would otherwise sign the user in with
+  # the posted password before this check.
+  prepend_before_action :ensure_password_login_enabled!, only: :create
+
   before_action :configure_permitted_parameters
 
   skip_before_action :verify_authenticity_token, if: -> { request.xhr? && request.format.json? }

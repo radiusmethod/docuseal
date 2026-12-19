@@ -14,8 +14,15 @@ Rails.application.routes.draw do
   get 'up' => 'rails/health#show'
   get 'manifest' => 'pwa#manifest'
 
-  devise_for :users, path: '/', only: %i[sessions passwords],
-                     controllers: { sessions: 'sessions', passwords: 'passwords' }
+  # Google sign-in adds /auth/google_oauth2 and /auth/google_oauth2/callback (see lib/google_oauth.rb).
+  if GoogleOauth.enabled?
+    devise_for :users, path: '/', only: %i[sessions passwords omniauth_callbacks],
+                       controllers: { sessions: 'sessions', passwords: 'passwords',
+                                      omniauth_callbacks: 'users/omniauth_callbacks' }
+  else
+    devise_for :users, path: '/', only: %i[sessions passwords],
+                       controllers: { sessions: 'sessions', passwords: 'passwords' }
+  end
 
   devise_scope :user do
     resource :invitation, only: %i[update] do
