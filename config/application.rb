@@ -12,6 +12,7 @@ require 'rails/health_controller'
 
 require_relative '../lib/api_path_consider_json_middleware'
 require_relative '../lib/normalize_client_ip_middleware'
+require_relative '../lib/google_oauth'
 
 Bundler.require(*Rails.groups)
 

@@ -3,6 +3,10 @@
 require 'spec_helper'
 ENV['RAILS_ENV'] ||= 'test'
 ENV['TZ'] ||= 'UTC'
+# Boot with Google sign-in configured so its routes and OmniAuth middleware
+# exist; specs switch it off at runtime where needed.
+ENV['GOOGLE_CLIENT_ID'] ||= 'test-google-client-id'
+ENV['GOOGLE_CLIENT_SECRET'] ||= 'test-google-client-secret'
 require_relative '../config/environment'
 abort('The Rails environment is running in production mode!') if Rails.env.production?
 require 'rspec/rails'

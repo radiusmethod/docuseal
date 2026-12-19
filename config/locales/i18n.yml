@@ -215,6 +215,16 @@ en: &en
   completed_successfully: Completed Successfully
   password: Password
   sign_in: Sign In
+  set_up_with_google: Set up with Google
+  google_sign_in_email_not_verified: Your Google account email address is not verified.
+  google_sign_in_domain_not_allowed: This Google account is not allowed to sign in here.
+  google_sign_in_user_not_found: No user with this email address has been invited. Ask your admin to invite you.
+  google_sign_in_user_archived: Your user account has been archived. Contact your admin to restore your access.
+  google_sign_in_setup_required: This instance has not been set up yet.
+  google_sign_in_failed: Unable to sign in with Google.
+  password_sign_in_is_disabled_sign_in_with_google: Password sign-in is disabled. Sign in with Google.
+  initial_setup_with_google_html: 'Initial setup is limited to <b>%{domain}</b> Google Workspace accounts. The first account to sign in becomes the admin.'
+  source_code: Source code
   signing_in: Signing In
   sign_in_with_microsoft: Sign in with Microsoft
   sign_in_with_google: Sign in with Google

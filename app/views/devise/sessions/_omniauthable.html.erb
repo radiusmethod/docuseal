@@ -1,0 +1,11 @@
+<% if GoogleOauth.enabled? %>
+  <% unless GoogleOauth.password_login_disabled? %>
+    <div class="divider my-6 uppercase text-sm"><%= t('or') %></div>
+  <% end %>
+  <%= button_to user_google_oauth2_omniauth_authorize_path, method: :post, data: { turbo: false }, form: { class: GoogleOauth.password_login_disabled? ? 'form-control mt-6' : 'form-control', data: { turbo: false } }, class: GoogleOauth.password_login_disabled? ? 'base-button' : 'white-button w-full', id: 'sign_in_with_google' do %>
+    <span class="flex items-center justify-center space-x-2">
+      <%= svg_icon('brand_google', class: 'w-6 h-6') %>
+      <span><%= t('sign_in_with_google') %></span>
+    </span>
+  <% end %>
+<% end %>
